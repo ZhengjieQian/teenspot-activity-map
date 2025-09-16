@@ -1,0 +1,184 @@
+/* Map styles for TeenSpot */
+
+/* Main Content */
+.main {
+    margin-top: 80px;
+    position: relative;
+    height: calc(100vh - 80px);
+}
+
+/* Search Container */
+.search-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 10px 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+    max-width: 500px;
+    width: 100%;
+}
+
+.search-box i {
+    color: #667eea;
+    font-size: 18px;
+}
+
+.search-input-container {
+    flex: 1;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #333;
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+/* Search Suggestions Dropdown */
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1001;
+    display: none;
+}
+
+.search-suggestion {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #333;
+    transition: background-color 0.2s ease;
+}
+
+.search-suggestion:hover {
+    background-color: #f8f9fa;
+}
+
+.search-suggestion:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion.highlighted {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.search-suggestion .suggestion-main {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.search-suggestion .suggestion-details {
+    font-size: 12px;
+    color: #666;
+}
+
+.search-box button {
+    padding: 8px 20px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.map-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+/* Add Spot Button */
+.add-spot-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.add-spot-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+}
+
+.add-spot-btn.active {
+    background: linear-gradient(135deg, #2ed573 0%, #1e90ff 100%);
+    box-shadow: 0 5px 20px rgba(46, 213, 115, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .search-container {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+    
+    .search-box {
+        min-width: 250px;
+        padding: 8px 15px;
+    }
+    
+    .search-box input {
+        font-size: 14px;
+    }
+    
+    .search-box button {
+        padding: 6px 15px;
+        font-size: 12px;
+    }
+    
+    .search-suggestions {
+        max-height: 150px;
+    }
+    
+    .search-suggestion {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+    
+    .add-spot-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}

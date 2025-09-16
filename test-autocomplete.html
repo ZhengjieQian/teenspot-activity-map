@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Autocomplete</title>
+    <style>
+        .search-container {
+            position: relative;
+            width: 400px;
+            margin: 50px auto;
+        }
+        
+        .search-box {
+            display: flex;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            padding: 10px 20px;
+            background: white;
+        }
+        
+        .search-input-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+        
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .search-suggestion {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .search-suggestion:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .search-suggestion:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <div class="search-box">
+            <div class="search-input-container">
+                <input type="text" id="citySearch" placeholder="Type a city name...">
+                <div id="searchSuggestions" class="search-suggestions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple test autocomplete
+        const suggestions = [
+            { main_text: 'San Jose', secondary_text: 'CA, USA', description: 'San Jose, CA, USA' },
+            { main_text: 'San Francisco', secondary_text: 'CA, USA', description: 'San Francisco, CA, USA' },
+            { main_text: 'Los Angeles', secondary_text: 'CA, USA', description: 'Los Angeles, CA, USA' },
+            { main_text: 'New York', secondary_text: 'NY, USA', description: 'New York, NY, USA' },
+            { main_text: 'Chicago', secondary_text: 'IL, USA', description: 'Chicago, IL, USA' }
+        ];
+        
+        const searchInput = document.getElementById('citySearch');
+        const suggestionsContainer = document.getElementById('searchSuggestions');
+        
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.trim().toLowerCase();
+            
+            if (query.length < 2) {
+                suggestionsContainer.style.display = 'none';
+                return;
+            }
+            
+            const filtered = suggestions.filter(s => 
+                s.main_text.toLowerCase().includes(query) || 
+                s.description.toLowerCase().includes(query)
+            );
+            
+            if (filtered.length > 0) {
+                suggestionsContainer.innerHTML = filtered.map(s => `
+                    <div class="search-suggestion">
+                        <div style="font-weight: bold;">${s.main_text}</div>
+                        <div style="font-size: 12px; color: #666;">${s.secondary_text}</div>
+                    </div>
+                `).join('');
+                suggestionsContainer.style.display = 'block';
+            } else {
+                suggestionsContainer.style.display = 'none';
+            }
+        });
+        
+        // Hide on click outside
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !suggestionsContainer.contains(e.target)) {
+                suggestionsContainer.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

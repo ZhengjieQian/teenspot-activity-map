@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeenSpot - Activity Map</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Maps API - Replace with your own key -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBxgzWfHgkRj5UplZ8QdmJO7y3m8Zg6llU&libraries=places&callback=initMap" async defer></script>
+</head>
+<body>
+    <!-- Header with Login/Account -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>TeenSpot</span>
+            </div>
+            <nav class="nav">
+                <button id="loginBtn" class="btn btn-outline">Login</button>
+                <button id="registerBtn" class="btn btn-primary">Sign Up</button>
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <span id="userName">Welcome!</span>
+                    <button id="logoutBtn" class="btn btn-small">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <div class="search-input-container">
+                    <input type="text" id="citySearch" placeholder="Try: San Jose, CA or London, UK" autocomplete="off">
+                    <div id="searchSuggestions" class="search-suggestions"></div>
+                </div>
+                <button id="searchBtn" class="btn btn-primary">Search</button>
+            </div>
+        </div>
+        
+        <!-- Map Container -->
+        <div id="map" class="map-container"></div>
+        
+        <!-- Add Spot Button -->
+        <button id="addSpotBtn" class="add-spot-btn" title="Click on map to add activity">
+            <i class="fas fa-plus"></i>
+            <span>Add Activity</span>
+        </button>
+
+        <!-- Activity Form Modal -->
+        <div id="activityModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add New Activity</h2>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+                <form id="activityForm" class="activity-form">
+                    <div class="form-group">
+                        <label for="activityName">Activity Name</label>
+                        <input type="text" id="activityName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityDescription">Description</label>
+                        <textarea id="activityDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityTime">Date & Time</label>
+                        <input type="datetime-local" id="activityTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activityImage">Image URL</label>
+                        <input type="url" id="activityImage" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxParticipants">Max Participants</label>
+                        <input type="number" id="maxParticipants" min="1" value="10">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelActivity" class="btn btn-outline">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Activity</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Activity Info Modal -->
+        <div id="infoModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="infoTitle">Activity Details</h2>
+                    <button id="closeInfoModal" class="close-btn">&times;</button>
+                </div>
+                <div class="activity-info">
+                    <div class="activity-image">
+                        <img id="infoImage" src="" alt="Activity image">
+                    </div>
+                    <div class="activity-details">
+                        <p><i class="fas fa-clock"></i> <span id="infoTime"></span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span id="infoLocation"></span></p>
+                        <p><i class="fas fa-users"></i> <span id="infoParticipants"></span></p>
+                        <p id="infoDescription"></p>
+                        <div class="activity-actions">
+                            <button id="joinActivity" class="btn btn-primary">Join Activity</button>
+                            <button id="shareActivity" class="btn btn-outline">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Login to TeenSpot</h2>
+                    <button id="closeLoginModal" class="close-btn">&times;</button>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="switchToRegister">Sign up</a></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Join TeenSpot</h2>
+                    <button id="closeRegisterModal" class="close-btn">&times;</button>
+                </div>
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerAge">Age</label>
+                        <input type="number" id="registerAge" min="13" max="19" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/activities.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

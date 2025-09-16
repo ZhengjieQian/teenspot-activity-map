@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-button { 
+            background: #667eea; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            margin: 5px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+        }
+        .test-button:hover { background: #5a6fd8; }
+        #map { height: 400px; width: 100%; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Test Google Maps Search</h1>
+    <p>Click buttons to test different search formats:</p>
+    
+    <button class="test-button" onclick="testSearch('New York, NY, USA')">New York, NY, USA</button>
+    <button class="test-button" onclick="testSearch('New York, NY')">New York, NY</button>
+    <button class="test-button" onclick="testSearch('New York')">New York</button>
+    <button class="test-button" onclick="testSearch('San Jose, CA')">San Jose, CA</button>
+    <button class="test-button" onclick="testSearch('London, UK')">London, UK</button>
+    
+    <div id="map"></div>
+    <div id="results"></div>
+
+    <script>
+        let map;
+        let geocoder;
+        
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 8,
+                center: { lat: 37.3382, lng: -121.8863 }
+            });
+            geocoder = new google.maps.Geocoder();
+        }
+        
+        function testSearch(query) {
+            console.log('Testing search for:', query);
+            document.getElementById('results').innerHTML = `<p>Searching for: ${query}</p>`;
+            
+            geocoder.geocode({ address: query }, function(results, status) {
+                if (status === 'OK' && results[0]) {
+                    const location = results[0].geometry.location;
+                    map.setCenter(location);
+                    map.setZoom(13);
+                    document.getElementById('results').innerHTML = `
+                        <p style="color: green;">✅ Found: ${results[0].formatted_address}</p>
+                        <p>Lat: ${location.lat()}, Lng: ${location.lng()}</p>
+                    `;
+                } else {
+                    document.getElementById('results').innerHTML = `
+                        <p style="color: red;">❌ Could not find: ${query}</p>
+                        <p>Status: ${status}</p>
+                    `;
+                }
+            });
+        }
+    </script>
+    
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBxgzWfHgkRj5UplZ8QdmJO7y3m8Zg6llU&callback=initMap" async defer></script>
+</body>
+</html>
